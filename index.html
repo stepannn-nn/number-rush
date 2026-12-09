@@ -9,57 +9,39 @@
 <style>
 *{box-sizing:border-box}
 :root{--bg:#080808;--panel:#151515;--panel2:#202020;--line:#363636;--white:#fff;--muted:#929292}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding:12px 14px 90px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding:15px 15px 100px}
 button,input,select{font:inherit}button{cursor:pointer}
-.header{text-align:center;padding:15px 0}
-.logo{font-size:29px;font-weight:900;letter-spacing:3px}.logo span{color:#888}
+.header{text-align:center;padding:16px 0}.logo{font-size:29px;font-weight:900;letter-spacing:3px}.logo span{color:#888}
 .subtitle{font-size:10px;letter-spacing:4px;color:#777;margin-top:8px}
-.balance{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.balance-card,.card,.panel,.extra-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
-.muted{color:var(--muted);font-size:11px}
-.amount{font-size:23px;font-weight:800;margin-top:8px}
-.page{display:none}.page.active{display:block}
-h2{font-size:21px;letter-spacing:1px}h3{font-size:14px}
-.spin-panel{background:linear-gradient(145deg,#222,#101010);border:1px solid #555;border-radius:20px;padding:19px 14px;text-align:center;margin:15px 0;overflow:hidden;transition:.3s}
-.spin-icon{font-size:42px;margin:8px}
-.result{font-size:22px;font-weight:800;overflow-wrap:anywhere;margin:12px 0;min-height:27px}
-.rarity{display:inline-block;border:1px solid #777;padding:7px 12px;border-radius:20px;font-size:10px;letter-spacing:2px;font-weight:bold}
+.balance{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.balance-card,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
+.muted{color:var(--muted);font-size:11px}.amount{font-size:23px;font-weight:800;margin-top:8px}
+.page{display:none}.page.active{display:block}h2{font-size:22px;letter-spacing:1px}h3{font-size:15px}
+.spin-panel{background:linear-gradient(145deg,#222,#101010);border:1px solid #555;border-radius:20px;padding:25px 16px;text-align:center;margin:18px 0}
+.spin-icon{font-size:54px;margin:18px}.result{font-size:23px;font-weight:800;overflow-wrap:anywhere;margin:20px 0}
+.rarity{display:inline-block;border:1px solid #777;padding:7px 13px;border-radius:20px;font-size:10px;letter-spacing:2px;font-weight:bold}
 .r-default{color:#aaa}.r-rare{color:#ccc}.r-epic{color:#eee}.r-legendary{color:#fff;border-color:#fff}.r-mythic{color:#fff;background:#333}
-.main-button{width:100%;padding:16px;background:#fff;color:#080808;border:0;border-radius:12px;font-weight:900;letter-spacing:1px}
-.main-button:disabled{opacity:.45}
-.secondary-button,.danger-button{width:100%;padding:12px;background:#222;color:white;border:1px solid #555;border-radius:11px;margin-top:9px;font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.item{background:#171717;border:1px solid #383838;padding:12px;border-radius:13px;min-width:0}
-.item-name{font-size:13px;font-weight:bold;overflow-wrap:anywhere;margin-bottom:8px}
-.item-price{font-size:12px;color:#ddd;margin:9px 0}
-.item button{font-size:11px;padding:10px}
-.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#111;border-top:1px solid #444;padding:11px 2px calc(11px + env(safe-area-inset-bottom));z-index:10}
-.nav button{color:#888;background:none;border:0;font-size:10px;line-height:1.7}.nav button.active{color:#fff}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #555;background:#191919;color:white;margin:7px 0}
-.package{background:#171717;border:1px solid #444;border-radius:14px;padding:14px;margin:10px 0}
-.package-price{font-size:23px;font-weight:bold;margin:8px 0}
-.notice{background:#222;border:1px solid #555;padding:12px;border-radius:12px;font-size:11px;line-height:1.6;color:#bbb;margin-top:13px}
-.tabs{display:flex;gap:8px;margin:13px 0}.tabs button{flex:1;background:#181818;color:#999;border:1px solid #444;border-radius:10px;padding:11px 4px}.tabs button.active{background:white;color:black}
-.empty{text-align:center;color:#888;padding:25px 8px;border:1px dashed #444;border-radius:13px;grid-column:1/-1}
-.stats{display:flex;justify-content:space-between;margin:11px 0;color:#aaa;font-size:12px}
-#toast{position:fixed;bottom:82px;left:14px;right:14px;background:#fff;color:#000;padding:13px;border-radius:10px;text-align:center;font-size:13px;font-weight:bold;display:none;z-index:30}
-.wheel-wrap{width:min(78vw,290px);margin:15px auto 18px;position:relative}
-.wheel{width:100%;aspect-ratio:1;border-radius:50%;border:5px solid #aaa;background:conic-gradient(#eee 0 72deg,#333 72deg 144deg,#bbb 144deg 216deg,#222 216deg 288deg,#777 288deg 360deg);position:relative;box-shadow:0 0 0 5px #222,0 0 24px #555;transition:transform 2.25s cubic-bezier(.12,.72,.12,1)}
-.wheel:after{content:"";position:absolute;inset:34%;border-radius:50%;background:#090909;border:2px solid #aaa}
-.wheel-label{position:absolute;left:50%;top:50%;font-size:11px;font-weight:900;color:#111;transform-origin:0 0}
-.wheel-pointer{position:absolute;z-index:2;top:-9px;left:calc(50% - 13px);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:25px solid white;filter:drop-shadow(0 2px 3px #000)}
-.spin-panel.is-spinning{animation:pulse .35s infinite alternate}
-@keyframes pulse{to{box-shadow:0 0 28px #aaa;transform:scale(1.008)}}
-.drop-default{box-shadow:0 0 12px #777}.drop-rare{box-shadow:0 0 19px #aaa}.drop-epic{box-shadow:0 0 27px #ddd}.drop-legendary{box-shadow:0 0 35px #fff}.drop-mythic{box-shadow:0 0 42px #fff,inset 0 0 25px #555;animation:flash .8s}
-@keyframes flash{40%{filter:brightness(2)}}
-.extra-card{margin:13px 0;background:linear-gradient(145deg,#202020,#101010);border-color:#484848}
-.extra-title{font-size:10px;letter-spacing:2px;color:#999;margin-bottom:10px}
-.leader-row{display:flex;align-items:center;gap:10px;padding:12px;background:#191919;border:1px solid #383838;border-radius:12px;margin:7px 0}
-.leader-rank{font-size:19px;font-weight:900;width:25px}.leader-info{flex:1;min-width:0}.leader-name{font-weight:bold;font-size:12px}.leader-points{font-size:10px;color:#999;margin-top:4px}.leader-score{font-weight:bold;font-size:12px}
-.profile-preview{border:1px solid #777;border-radius:17px;padding:17px;text-align:center;margin:12px 0;background:linear-gradient(145deg,#292929,#101010)}
-.profile-preview.elite{border-color:#eee;background:linear-gradient(145deg,#555,#111)}
-.profile-preview.chrome{border-color:#aaa;background:linear-gradient(145deg,#444,#171717)}
-.small{font-size:10px;color:#999}
+.main-button{width:100%;padding:17px;background:#fff;color:#080808;border:0;border-radius:12px;font-weight:900;letter-spacing:1px}
+.main-button:disabled{opacity:.5}.secondary-button{width:100%;padding:13px;background:#222;color:white;border:1px solid #555;border-radius:11px;margin-top:10px;font-weight:bold}
+.danger-button{width:100%;padding:13px;background:#111;color:white;border:1px solid #888;border-radius:11px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{background:#171717;border:1px solid #383838;padding:13px;border-radius:13px;min-width:0}
+.item-name{font-size:13px;font-weight:bold;overflow-wrap:anywhere;margin-bottom:9px}.item-price{font-size:12px;color:#ddd;margin:9px 0}.item button{font-size:11px;padding:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;flex-wrap:wrap;background:#111;border-top:1px solid #444;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:10}
+.nav button{color:#888;background:none;border:0;font-size:10px;line-height:1.6;padding:2px 5px}.nav button.active{color:#fff}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #555;background:#191919;color:white;margin:9px 0}
+.package{background:#171717;border:1px solid #444;border-radius:14px;padding:15px;margin:12px 0}.package-price{font-size:25px;font-weight:bold;margin:10px 0}
+.notice{background:#222;border:1px solid #555;padding:13px;border-radius:12px;font-size:11px;line-height:1.6;color:#bbb;margin-top:15px}
+.tabs{display:flex;gap:8px;margin:15px 0}.tabs button{flex:1;background:#181818;color:#999;border:1px solid #444;border-radius:10px;padding:12px 5px}.tabs button.active{background:white;color:black}
+.empty{text-align:center;color:#888;padding:30px 10px;border:1px dashed #444;border-radius:13px;grid-column:1/-1}
+.stats{display:flex;justify-content:space-between;margin:12px 0;color:#aaa;font-size:12px}
+#toast{position:fixed;bottom:95px;left:15px;right:15px;background:#fff;color:#000;padding:14px;border-radius:10px;text-align:center;font-size:13px;font-weight:bold;display:none;z-index:20}
+.wheel-wrap{position:relative;width:min(82vw,330px);height:min(82vw,330px);margin:25px auto}
+#wheel{width:100%;height:100%;border-radius:50%;border:7px solid #777;box-shadow:0 0 0 5px #222,0 8px 30px #000;transition:transform 5s cubic-bezier(.12,.75,.12,1);background:conic-gradient(#292929 0 45deg,#eee 45deg 90deg,#444 90deg 135deg,#bbb 135deg 180deg,#292929 180deg 225deg,#eee 225deg 270deg,#444 270deg 315deg,#bbb 315deg 360deg)}
+.wheel-labels{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.wheel-labels span{position:absolute;font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000;transform-origin:center}
+.pointer{position:absolute;top:-13px;left:calc(50% - 13px);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:28px solid white;z-index:2;filter:drop-shadow(0 2px 3px #000)}
+.wheel-center{position:absolute;inset:38%;border-radius:50%;background:#090909;border:4px solid #aaa;display:grid;place-items:center;font-weight:900;font-size:12px;z-index:1}
+@media(max-width:360px){.nav button{font-size:9px;padding:2px}}
 </style>
 </head>
 <body>
@@ -70,198 +52,83 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #555;ba
 </div>
 
 <section class="page active" id="home">
- <div class="spin-panel" id="spinPanel">
-  <div class="muted">YOUR NEXT DISCOVERY</div><div class="spin-icon">◈</div>
-  <div class="wheel-wrap"><div class="wheel-pointer"></div><div class="wheel" id="wheel"></div></div>
-  <div class="result" id="result">????????????</div>
-  <div id="rarity" class="rarity r-default">READY TO SPIN</div>
-  <p class="muted" id="spinMessage">Твоя коллекция начинается здесь.</p>
- </div>
+ <div class="spin-panel"><div class="muted">YOUR NEXT DISCOVERY</div><div class="spin-icon">◈</div><div class="result" id="result">????????????</div><div id="rarity" class="rarity r-default">READY TO SPIN</div><p class="muted" id="spinMessage">Твоя коллекция начинается здесь.</p></div>
  <button class="main-button" id="spinButton">SPIN NOW · 100 ◈</button>
- <h3>DROP RATES</h3>
- <div class="grid">
-  <div class="card"><b>DEFAULT</b><p class="muted">60%</p></div><div class="card"><b>RARE</b><p class="muted">25%</p></div>
-  <div class="card"><b>EPIC</b><p class="muted">10%</p></div><div class="card"><b>LEGENDARY</b><p class="muted">4%</p></div>
-  <div class="card"><b>MYTHIC</b><p class="muted">1%</p></div>
+ <h3>DROP RATES</h3><div class="grid">
+  <div class="card"><b>DEFAULT</b><p class="muted">50%</p></div><div class="card"><b>RARE</b><p class="muted">30%</p></div><div class="card"><b>EPIC</b><p class="muted">15%</p></div><div class="card"><b>LEGENDARY</b><p class="muted">4.5%</p></div><div class="card"><b>MYTHIC</b><p class="muted">0.5%</p></div>
+ </div><div class="notice">Номера и юзернеймы являются вымышленными игровыми коллекционными объектами.</div>
+</section>
+
+<section class="page" id="bonus">
+ <h2>◉ БОНУСНОЕ КОЛЕСО</h2><p class="muted">БЕСПЛАТНАЯ ПРОКРУТКА РАЗ В 2 ЧАСА</p>
+ <div class="panel" style="text-align:center">
+  <div class="wheel-wrap"><div class="pointer"></div><div id="wheel"></div><div class="wheel-labels"><span style="top:8%;left:46%">50 ◈</span><span style="top:25%;right:8%">100 ◈</span><span style="right:4%;top:47%">250 ◈</span><span style="bottom:24%;right:9%">500 ◈</span><span style="bottom:7%;left:43%">1000 ◈</span><span style="bottom:24%;left:8%">75 ◈</span><span style="left:3%;top:46%">150 ◈</span><span style="top:24%;left:8%">200 ◈</span><div class="wheel-center">RUSH</div></div>
+  <h3 id="bonusStatus">БОНУС ДОСТУПЕН!</h3><p class="muted" id="bonusTimer">Нажми и испытай удачу</p>
+  <button class="main-button" id="bonusButton" onclick="spinBonus()">КРУТИТЬ БЕСПЛАТНО</button>
+  <p class="muted" style="margin-top:12px">Награда начисляется на игровой баланс.</p>
  </div>
- <div class="notice">Все номера и username — вымышленные игровые коллекционные комбинации. Они не предназначены для связи или доступа к аккаунтам.</div>
 </section>
 
 <section class="page" id="warehouse">
  <h2>◈ WAREHOUSE</h2><p class="muted">ТВОИ КОЛЛЕКЦИОННЫЕ ПРЕДМЕТЫ</p>
  <div class="tabs"><button class="active" id="numbersTab" onclick="setWarehouseTab('number')">НОМЕРА</button><button id="usersTab" onclick="setWarehouseTab('username')">ЮЗЕРНЕЙМЫ</button></div>
  <div class="stats"><span>ПРЕДМЕТОВ: <b id="warehouseCount">0</b></span><span>СТОИМОСТЬ: <b id="warehouseValue">0</b> ◈</span></div>
- <button class="secondary-button" onclick="sellAll()">♻ ОБМЕНЯТЬ ВСЁ</button>
- <div class="grid" id="warehouseItems" style="margin-top:14px"></div>
+ <button class="secondary-button" onclick="sellAll()">♻ ОБМЕНЯТЬ ВСЁ</button><div class="grid" id="warehouseItems" style="margin-top:15px"></div>
 </section>
-
 <section class="page" id="collection"><h2>COLLECTION</h2><p class="muted">ТВОЯ ИСТОРИЯ НАХОДОК</p><div id="collectionItems" class="grid"></div></section>
-
 <section class="page" id="profile">
- <h2>PROFILE</h2>
- <div class="panel" style="text-align:center">
-  <div style="font-size:43px">◈</div><h2 id="profileDisplayName">NUMBER HUNTER</h2><p class="muted">COLLECTOR ACCOUNT</p>
-  <div id="equippedNumber" class="small">Номер не выбран</div><div id="equippedUsername" class="small">Username не выбран</div>
-  <h2><span id="profileCoins">1000</span> ◈</h2>
-  <div class="stats"><span>Предметы</span><b id="profileItems">0</b></div>
-  <div class="stats"><span>Продано предметов</span><b id="soldCount">0</b></div>
-  <div class="stats"><span>Заработано монет</span><b id="earnedCoins">0</b></div>
- </div>
- <div class="extra-card">
-  <div class="extra-title">PLAYER IDENTITY / ТВОЙ ОБРАЗ</div>
-  <input id="playerName" maxlength="22" placeholder="Имя игрока">
-  <label class="muted">НОМЕР ИЗ ТВОЕГО СКЛАДА</label><select id="profileNumber"><option value="">Не выбран</option></select>
-  <label class="muted">USERNAME ИЗ ТВОЕГО СКЛАДА</label><select id="profileUsername"><option value="">Не выбран</option></select>
-  <label class="muted">СТИЛЬ КАРТОЧКИ</label><select id="profileStyle"><option value="stealth">STEALTH</option><option value="elite">ELITE</option><option value="chrome">CHROME</option></select>
-  <div id="profilePreview" class="profile-preview"><b id="previewName">NUMBER HUNTER</b><p id="previewNumber">Номер не выбран</p><p id="previewUser">Username не выбран</p></div>
-  <button class="main-button" id="saveProfile">СОХРАНИТЬ ПРОФИЛЬ</button>
- </div>
- <button class="secondary-button" onclick="showPage('upgrades')">⚙ УЛУЧШЕНИЯ И АВТОПРОДАЖА</button>
- <button class="secondary-button" onclick="showPage('leaderboard')">♛ LEADERBOARD / ЛИДЕРЫ</button>
+ <h2>PROFILE</h2><div class="panel" style="text-align:center"><div style="font-size:48px">◈</div><h2>NUMBER HUNTER</h2><p class="muted">COLLECTOR ACCOUNT</p><h2><span id="profileCoins">1000</span> ◈</h2>
+ <div class="stats"><span>Предметы</span><b id="profileItems">0</b></div><div class="stats"><span>Продано предметов</span><b id="soldCount">0</b></div><div class="stats"><span>Заработано монет</span><b id="earnedCoins">0</b></div></div>
  <button class="main-button" onclick="showPage('ads')">ADVERTISING CENTER</button>
 </section>
-
-<section class="page" id="upgrades">
- <h2>⚙ UPGRADES</h2><p class="muted">НАСТРОЙ АВТОМАТИЧЕСКУЮ ПРОДАЖУ</p>
- <div class="extra-card">
-  <div class="extra-title">АВТОПРОДАЖА НОМЕРОВ</div>
-  <label class="muted">Продавать номера редкости ниже:</label>
-  <select id="autoNumber"><option value="off">Выключено</option><option value="RARE">RARE и ниже</option><option value="EPIC">EPIC и ниже</option><option value="LEGENDARY">LEGENDARY и ниже</option><option value="MYTHIC">MYTHIC и ниже</option></select>
-  <div class="small">Оставлять будут предметы строго выше выбранной редкости.</div>
- </div>
- <div class="extra-card">
-  <div class="extra-title">АВТОПРОДАЖА USERNAME</div>
-  <label class="muted">Продавать username редкости ниже:</label>
-  <select id="autoUsername"><option value="off">Выключено</option><option value="RARE">RARE и ниже</option><option value="EPIC">EPIC и ниже</option><option value="LEGENDARY">LEGENDARY и ниже</option><option value="MYTHIC">MYTHIC и ниже</option></select>
- </div>
- <button class="main-button" id="saveUpgrades">СОХРАНИТЬ НАСТРОЙКИ</button>
- <div class="notice">Автопродажа срабатывает после выпадения предмета. Продажа начисляет монеты по тарифу типа и редкости.</div>
-</section>
-
-<section class="page" id="leaderboard">
- <h2>♛ LEADERBOARD</h2><p class="muted">ЗАЛ СЛАВЫ NUMBER RUSH</p>
- <div class="extra-card"><div class="extra-title">TOP COLLECTORS</div><div id="leaderList"></div></div>
- <div class="notice">Пока это локальный рейтинг-пример. Для настоящего общего рейтинга всех игроков понадобится сервер и база данных.</div>
-</section>
-
 <section class="page" id="ads">
  <h2>ADVERTISING</h2><p class="muted">ПРОДВИЖЕНИЕ TELEGRAM-КАНАЛОВ И ГРУПП</p>
  <div class="package"><h3>ONE DAY</h3><div class="package-price">50 ⭐</div><p class="muted">Реклама на 1 день</p></div>
  <div class="package"><h3>ONE WEEK</h3><div class="package-price">300 ⭐</div><p class="muted">Реклама на 7 дней</p></div>
  <div class="package"><h3>FIVE DAY MAILING</h3><div class="package-price">500 ⭐</div><p class="muted">Одна рекламная рассылка ежедневно в течение пяти дней.</p></div>
- <h3>НОВАЯ РЕКЛАМНАЯ ЗАЯВКА</h3>
- <select id="adType"><option value="day">1 день — 50 ⭐</option><option value="week">7 дней — 300 ⭐</option><option value="mailing">Рассылка 5 дней — 500 ⭐</option></select>
- <input id="adLink" placeholder="https://t.me/channelname">
- <label class="muted"><input type="checkbox" id="adConsent" style="width:auto"> Я имею право размещать эту ссылку.</label>
- <button class="main-button" onclick="createAd()">ОФОРМИТЬ ЗАЯВКУ</button>
- <h3>МОИ ЗАЯВКИ</h3><div id="adRequests" class="grid"></div>
- <div class="notice">DEMO: реальные списания Telegram Stars, модерация и отправка рекламы пока не подключены. Рассылка должна идти только пользователям, давшим согласие.</div>
+ <h3>НОВАЯ РЕКЛАМНАЯ ЗАЯВКА</h3><select id="adType"><option value="day">1 день — 50 ⭐</option><option value="week">7 дней — 300 ⭐</option><option value="mailing">Рассылка 5 дней — 500 ⭐</option></select>
+ <input id="adLink" placeholder="https://t.me/channelname"><label class="muted"><input type="checkbox" id="adConsent" style="width:auto"> Я имею право размещать эту ссылку.</label>
+ <button class="main-button" onclick="createAd()">ОФОРМИТЬ ЗАЯВКУ</button><h3>МОИ ЗАЯВКИ</h3><div id="adRequests" class="grid"></div>
+ <div class="notice">DEMO: реальные списания Telegram Stars, модерация и отправка рекламы пока не подключены. Настоящая рассылка будет отправляться только пользователям, которые отдельно согласились получать рекламные уведомления.</div>
 </section>
-
 <nav class="nav">
- <button class="active" onclick="showPage('home',this)">◈<br>ИГРА</button>
- <button onclick="showPage('warehouse',this)">▤<br>СКЛАД</button>
- <button onclick="showPage('collection',this)">◇<br>ИСТОРИЯ</button>
- <button onclick="showPage('profile',this)">○<br>ПРОФИЛЬ</button>
+ <button class="active" onclick="showPage('home',this)">◈<br>ИГРА</button><button onclick="showPage('bonus',this)">◉<br>БОНУС</button><button onclick="showPage('warehouse',this)">▤<br>СКЛАД</button><button onclick="showPage('collection',this)">◇<br>ИСТОРИЯ</button><button onclick="showPage('profile',this)">○<br>ПРОФИЛЬ</button>
 </nav>
 <div id="toast"></div>
-
 <script>
 "use strict";
 const SAVE_KEY="numberRushBlackV3";
-const PROFILE_KEY="numberRushProfileV4";
-const SETTINGS_KEY="numberRushAutoV4";
-const SPIN_COST=100;
-const defaultState={coins:1000,items:[],sold:0,earned:0,ads:[]};
+const defaultState={coins:1000,items:[],sold:0,earned:0,ads:[],bonusNext:0};
 let state;
 try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY));state={...defaultState,...(saved||{}),items:Array.isArray(saved?.items)?saved.items:[],ads:Array.isArray(saved?.ads)?saved.ads:[]};}catch(e){state={...defaultState};}
-let profile={name:"NUMBER HUNTER",numberId:"",usernameId:"",style:"stealth"};
-let settings={number:"off",username:"off"};
-try{profile={...profile,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")};}catch(e){}
-try{settings={...settings,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")};}catch(e){}
-let warehouseType="number",spinning=false;
-const rarities=[
- {name:"DEFAULT",chance:60,css:"r-default"},
- {name:"RARE",chance:25,css:"r-rare"},
- {name:"EPIC",chance:10,css:"r-epic"},
- {name:"LEGENDARY",chance:4,css:"r-legendary"},
- {name:"MYTHIC",chance:1,css:"r-mythic"}
-];
-// Все цены не ниже цены одной крутки: продажа любой находки возвращает минимум 100 ◈.
-const prices={
- number:{DEFAULT:100,RARE:140,EPIC:260,LEGENDARY:650,MYTHIC:1800},
- username:{DEFAULT:120,RARE:180,EPIC:360,LEGENDARY:900,MYTHIC:2400}
-};
-const phonePools={
- RU:["+7 900 000-00-11","+7 901 111-22-33","+7 902 222-33-44","+7 903 333-44-55","+7 904 444-55-66","+7 905 555-66-77","+7 906 777-88-99","+7 999 123-45-67"],
- US:["+1 (202) 555-0101","+1 (212) 555-0102","+1 (310) 555-0103","+1 (415) 555-0104","+1 (646) 555-0105","+1 (702) 555-0106","+1 (818) 555-0107"],
- JP:["+81 3-0000-0001","+81 6-0000-0002","+81 45-0000-0003","+81 52-0000-0004","+81 75-0000-0005","+81 90-0000-0006"]
-};
-const usernamePool=["@nova_rush","@shadow_777","@mystic_star","@ghost_number","@neon_king","@black_signal","@void_collection","@silent_777","@zero_protocol","@darkorbit_x","@silver_phantom","@rush_legend"];
-const countries=["RU","US","JP"];
-const rank={DEFAULT:0,RARE:1,EPIC:2,LEGENDARY:3,MYTHIC:4};
+let warehouseType="number",spinning=false,bonusSpinning=false;
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){toast("Не удалось сохранить данные устройства.");}}
-function toast(message){const el=document.getElementById("toast");el.textContent=message;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2400);}
-function rarityClass(name){return rarities.find(r=>r.name===name)?.css||"r-default";}
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function randomRarity(){let roll=Math.random()*100,total=0;for(const r of rarities){total+=r.chance;if(roll<total)return r;}return rarities[0];}
-function randomItem(){
- const rarity=randomRarity(),isUsername=Math.random()<.12;
- const country=isUsername?null:countries[Math.floor(Math.random()*countries.length)];
- const pool=isUsername?usernamePool:phonePools[country];
- return {id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random(),type:isUsername?"username":"number",country,value:pool[Math.floor(Math.random()*pool.length)],rarity:rarity.name,created:Date.now()};
-}
-function itemPrice(item){return prices[item.type]?.[item.rarity]||SPIN_COST;}
-function autoThreshold(type){return settings[type]||"off";}
-function shouldAutoSell(item){const threshold=autoThreshold(item.type);return threshold!=="off"&&rank[item.rarity]<=rank[threshold];}
-function setResult(item){
- const panel=document.getElementById("spinPanel"),result=document.getElementById("result"),rarity=document.getElementById("rarity");
- panel.classList.remove("is-spinning","drop-default","drop-rare","drop-epic","drop-legendary","drop-mythic");
- panel.classList.add("drop-"+item.rarity.toLowerCase());
- result.textContent=item.value;
- rarity.textContent=item.rarity;rarity.className="rarity "+rarityClass(item.rarity);
- document.getElementById("spinMessage").textContent=item.type==="username"?"USERNAME ОБНАРУЖЕН!":("НОМЕР ДОБАВЛЕН В СКЛАД · "+item.country);
- result.animate([{transform:"scale(.65)",opacity:.2},{transform:"scale(1.12)",opacity:1},{transform:"scale(1)"}],{duration:420});
-}
-function spin(){
- if(spinning)return;
- if(state.coins<SPIN_COST*2){toast("Нужно минимум 200 ◈: после крутки останется резерв 100 ◈.");return;}
- spinning=true;const button=document.getElementById("spinButton");button.disabled=true;
- state.coins-=SPIN_COST;save();render();
- const panel=document.getElementById("spinPanel");panel.classList.remove("drop-default","drop-rare","drop-epic","drop-legendary","drop-mythic");panel.classList.add("is-spinning");
- document.getElementById("result").textContent="••••••••••";document.getElementById("rarity").textContent="SEARCHING...";document.getElementById("spinMessage").textContent="Рулетка выбирает находку...";
- const item=randomItem();
- const wheel=document.getElementById("wheel");
- const turns=5*360+Math.floor(Math.random()*360);
- wheel.style.transform="rotate("+turns+"deg)";
- setTimeout(()=>{
-  let soldAutomatically=false;
-  if(shouldAutoSell(item)){const price=itemPrice(item);state.coins+=price;state.sold++;state.earned+=price;soldAutomatically=true;}
-  else state.items.push(item);
-  setResult(item);spinning=false;button.disabled=false;save();render();
-  toast(soldAutomatically?"Автопродажа: +"+itemPrice(item)+" ◈":("Новая находка: "+item.rarity));
- },2250);
-}
-document.getElementById("spinButton").addEventListener("click",spin);
-function sellItem(id){
- const i=state.items.findIndex(x=>x.id===id);if(i<0)return;
- const item=state.items[i],price=itemPrice(item);
- state.items.splice(i,1);state.coins+=price;state.sold++;state.earned+=price;
- if(profile.numberId===id)profile.numberId="";
- if(profile.usernameId===id)profile.usernameId="";
- saveProfile();save();render();toast("Продано за "+price+" ◈");
-}
-function sellAll(){
- if(!state.items.length){toast("Склад пуст!");return;}
- const total=state.items.reduce((s,x)=>s+itemPrice(x),0),count=state.items.length;
- if(!confirm("Продать все "+count+" предметов за "+total+" ◈?"))return;
- state.sold+=count;state.earned+=total;state.coins+=total;state.items=[];
- profile.numberId="";profile.usernameId="";saveProfile();save();render();toast("Все предметы проданы: +"+total+" ◈");
-}
+function toast(message){const el=document.getElementById("toast");el.textContent=message;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2500);}
+const rarities=[{name:"DEFAULT",chance:50,css:"r-default"},{name:"RARE",chance:30,css:"r-rare"},{name:"EPIC",chance:15,css:"r-epic"},{name:"LEGENDARY",chance:4.5,css:"r-legendary"},{name:"MYTHIC",chance:.5,css:"r-mythic"}];
+const prices={number:{DEFAULT:10,RARE:50,EPIC:200,LEGENDARY:750,MYTHIC:3000},username:{DEFAULT:50,RARE:250,EPIC:750,LEGENDARY:2500,MYTHIC:10000}};
+const numberPool=["+888 995 555 63 11","+777 123 456 78 90","+999 888 111 22 33","+555 777 999 00 11","+444 222 888 55 66","+333 999 111 77 88","+111 222 333 44 55","+222 888 444 66 99","+777 000 111 22 33","+888 444 222 11 00"];
+const usernamePool=["@nova_rush","@shadow_777","@mystic_star","@ghost_number","@neon_king","@black_signal","@void_collection","@silent_777"];
+function randomRarity(){let roll=Math.random()*100,total=0;for(const rarity of rarities){total+=rarity.chance;if(roll<total)return rarity;}return rarities[0];}
+function randomItem(){const rarity=randomRarity(),isUsername=Math.random()<.005,pool=isUsername?usernamePool:numberPool;return{id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),type:isUsername?"username":"number",value:pool[Math.floor(Math.random()*pool.length)],rarity:rarity.name,created:Date.now()};}
+function itemPrice(item){return prices[item.type][item.rarity];}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function rarityClass(name){const found=rarities.find(r=>r.name===name);return found?found.css:"r-default";}
+document.getElementById("spinButton").addEventListener("click",()=>{if(spinning)return;if(state.coins<100){toast("Недостаточно игровых монет!");return;}state.coins-=100;spinning=true;const button=document.getElementById("spinButton");button.disabled=true;document.getElementById("result").textContent="••••••••••";document.getElementById("rarity").textContent="SEARCHING...";document.getElementById("spinMessage").textContent="Ищем коллекционную находку...";save();render();setTimeout(()=>{const item=randomItem();state.items.push(item);document.getElementById("result").textContent=item.value;document.getElementById("rarity").textContent=item.rarity;document.getElementById("rarity").className="rarity "+rarityClass(item.rarity);document.getElementById("spinMessage").textContent=item.type==="username"?"ОБНАРУЖЕН ЮЗЕРНЕЙМ!":"НОВАЯ НАХОДКА ДОБАВЛЕНА В СКЛАД!";spinning=false;button.disabled=false;save();render();toast("Новая находка: "+item.rarity);},1700);});
+function sellItem(id){const index=state.items.findIndex(item=>item.id===id);if(index===-1)return;const item=state.items[index],price=itemPrice(item);state.items.splice(index,1);state.coins+=price;state.sold++;state.earned+=price;save();render();toast("Продано за "+price+" монет!");}
+function sellAll(){if(state.items.length===0){toast("Склад пуст!");return;}const total=state.items.reduce((sum,item)=>sum+itemPrice(item),0),count=state.items.length;if(!confirm("Продать все "+count+" предметов за "+total+" монет?"))return;state.items.forEach(()=>state.sold++);state.items=[];state.coins+=total;state.earned+=total;save();render();toast("Все предметы проданы! +"+total+" монет");}
 function setWarehouseTab(type){warehouseType=type;document.getElementById("numbersTab").classList.toggle("active",type==="number");document.getElementById("usersTab").classList.toggle("active",type==="username");renderWarehouse();}
-function renderWarehouse(){
- const items=state.items.filter(x=>x.type===warehouseType),total=items.reduce((s,x)=>s+itemPrice(x),0);
- document.getElementById("warehouseCount").textContent=items.length;document.getElementById("warehouseValue").textContent=total;
- const box=document.getElementById("warehouseItems");
- if(!items.length){box.innerHTML='<div class="empty">ЗДЕСЬ ПОКА НЕТ ПРЕДМЕТОВ<br><br>СДЕЛАЙ КРУТКУ!</div>';return;}
- box.innerHTML=items.map(x=>`<div class="item"><div clг
+function renderWarehouse(){const items=state.items.filter(item=>item.type===warehouseType),total=items.reduce((sum,item)=>sum+itemPrice(item),0);document.getElementById("warehouseCount").textContent=items.length;document.getElementById("warehouseValue").textContent=total;const container=document.getElementById("warehouseItems");if(!items.length){container.innerHTML='<div class="empty">ЗДЕСЬ ПОКА НЕТ ПРЕДМЕТОВ<br><br>СДЕЛАЙ КРУТКУ!</div>';return;}container.innerHTML=items.map(item=>`<div class="item"><div class="item-name">${escapeHTML(item.value)}</div><div class="rarity ${rarityClass(item.rarity)}">${escapeHTML(item.rarity)}</div><div class="item-price">Цена: ${itemPrice(item)} ◈</div><button class="secondary-button" onclick="sellItem('${escapeHTML(item.id)}')">ПРОДАТЬ</button></div>`).join("");}
+function renderCollection(){const container=document.getElementById("collectionItems");if(!state.items.length){container.innerHTML='<div class="empty">ПОКА НЕТ НАХОДОК</div>';return;}container.innerHTML=state.items.slice().reverse().map(item=>`<div class="item"><div class="item-name">${escapeHTML(item.value)}</div><div class="rarity ${rarityClass(item.rarity)}">${escapeHTML(item.rarity)}</div><div class="item-price">${item.type==="username"?"USERNAME":"NUMBER"}</div></div>`).join("");}
+const adPackages={day:{name:"1 день",price:50},week:{name:"7 дней",price:300},mailing:{name:"Рассылка 5 дней",price:500}};
+function createAd(){const link=document.getElementById("adLink").value.trim(),type=document.getElementById("adType").value,consent=document.getElementById("adConsent").checked;if(!/^https:\/\/t\.me\/[A-Za-z0-9_]{5,}(?:\/\d+)?\/?$/.test(link)){toast("Укажи корректную публичную Telegram-ссылку!");return;}if(!consent){toast("Подтверди право размещения ссылки!");return;}state.ads.push({id:Date.now(),link,type,price:adPackages[type].price,status:"DEMO — ожидает сервера",date:new Date().toISOString()});save();renderAds();document.getElementById("adLink").value="";document.getElementById("adConsent").checked=false;toast("Демо-заявка сохранена!");}
+function renderAds(){const container=document.getElementById("adRequests");if(!state.ads.length){container.innerHTML='<div class="empty">ЗАЯВОК ПОКА НЕТ</div>';return;}container.innerHTML=state.ads.slice().reverse().map(ad=>`<div class="item"><div class="item-name">${escapeHTML(adPackages[ad.type]?.name||ad.type)}</div><div class="muted">${escapeHTML(ad.link)}</div><div class="item-price">${ad.price} ⭐</div><div class="muted">${escapeHTML(ad.status)}</div></div>`).join("");}
+function showPage(id,button){document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(btn=>btn.classList.remove("active"));if(button)button.classList.add("active");if(id==="warehouse")renderWarehouse();if(id==="collection")renderCollection();if(id==="ads")renderAds();if(id==="bonus")updateBonusUI();}
+const BONUS_WAIT=2*60*60*1000;
+const BONUS_PRIZES=[50,100,250,500,1000,75,150,200];
+function spinBonus(){if(bonusSpinning)return;const now=Date.now();if(now<Number(state.bonusNext||0)){updateBonusUI();toast("Бонус ещё не готов!");return;}bonusSpinning=true;const btn=document.getElementById("bonusButton");btn.disabled=true;const prize=BONUS_PRIZES[Math.floor(Math.random()*BONUS_PRIZES.length)];const index=BONUS_PRIZES.indexOf(prize);const wheel=document.getElementById("wheel");const degrees=360*5+(360-index*45-22.5);wheel.style.transform="rotate("+degrees+"deg)";state.bonusNext=now+BONUS_WAIT;save();setTimeout(()=>{state.coins+=prize;state.earned+=prize;bonusSpinning=false;save();render();updateBonusUI();toast("Колесо принесло "+prize+" ◈!");},5100);}
+function updateBonusUI(){const now=Date.now(),left=Math.max(0,Number(state.bonusNext||0)-now),btn=document.getElementById("bonusButton"),status=document.getElementById("bonusStatus"),timer=document.getElementById("bonusTimer");if(left<=0){status.textContent="БОНУС ДОСТУПЕН!";timer.textContent="Нажми и испытай удачу";btn.disabled=bonusSpinning;btn.textContent="КРУТИТЬ БЕСПЛАТНО";}else{const h=Math.floor(left/3600000),m=Math.floor((left%3600000)/60000),s=Math.floor((left%60000)/1000);status.textContent="СЛЕДУЮЩИЙ БОНУС ЧЕРЕЗ";timer.textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");btn.disabled=true;btn.textContent="БОНУС УЖЕ ИСПОЛЬЗОВАН";}}
+function render(){document.getElementById("coins").textContent=state.coins;document.getElementById("profileCoins").textContent=state.coins;document.getElementById("totalItems").textContent=state.items.length;document.getElementById("profileItems").textContent=state.items.length;document.getElementById("soldCount").textContent=state.sold;document.getElementById("earnedCoins").textContent=state.earned;renderWarehouse();renderCollection();renderAds();updateBonusUI();}
+render();setInterval(updateBonusUI,1000);
+</script>
+</body>
+</html>
