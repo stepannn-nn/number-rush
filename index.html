@@ -682,5 +682,351 @@ function render(){
 render();
 
 </script>
+
+<style>
+/* NUMBER RUSH GAME EXPANSION */
+.spin-panel{
+  position:relative;
+  overflow:hidden;
+  transition:box-shadow .3s,transform .3s;
+}
+.spin-panel.is-spinning{
+  animation:rushPulse .45s infinite alternate;
+}
+@keyframes rushPulse{
+  from{box-shadow:0 0 5px #555;transform:scale(1)}
+  to{box-shadow:0 0 28px #aaa;transform:scale(1.015)}
+}
+.spin-panel.drop-default{box-shadow:0 0 15px #777}
+.spin-panel.drop-rare{box-shadow:0 0 22px #aaa}
+.spin-panel.drop-epic{box-shadow:0 0 30px #ddd}
+.spin-panel.drop-legendary{box-shadow:0 0 38px #fff}
+.spin-panel.drop-mythic{
+  box-shadow:0 0 45px #fff, inset 0 0 25px #555;
+  animation:mythicFlash 1s ease;
+}
+@keyframes mythicFlash{
+  0%{filter:brightness(1)}
+  35%{filter:brightness(2)}
+  100%{filter:brightness(1)}
+}
+#result{
+  transition:transform .3s;
+}
+#result.result-pop{
+  animation:resultPop .5s ease;
+}
+@keyframes resultPop{
+  0%{transform:scale(.7);opacity:.3}
+  70%{transform:scale(1.12)}
+  100%{transform:scale(1);opacity:1}
+}
+.extra-card{
+  background:linear-gradient(145deg,#202020,#101010);
+  border:1px solid #484848;
+  border-radius:17px;
+  padding:17px;
+  margin:14px 0;
+}
+.extra-title{
+  font-size:11px;
+  letter-spacing:2px;
+  color:#999;
+  margin-bottom:12px;
+}
+.profile-preview{
+  border:1px solid #777;
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+  margin:15px 0;
+  background:radial-gradient(circle at top,#333,#111 65%);
+}
+.profile-avatar{
+  width:75px;height:75px;
+  border:1px solid #aaa;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:35px;
+  margin:0 auto 12px;
+  background:#222;
+}
+.profile-preview.gold{
+  border-color:#ddd;
+  background:linear-gradient(145deg,#444,#111);
+}
+.profile-preview.stealth{
+  border-color:#555;
+  background:linear-gradient(145deg,#151515,#050505);
+}
+.profile-preview.glass{
+  border-color:#aaa;
+  background:linear-gradient(145deg,#555,#191919);
+}
+.extra-input{
+  width:100%;
+  padding:13px;
+  background:#111;
+  color:white;
+  border:1px solid #555;
+  border-radius:10px;
+  margin:6px 0 12px;
+}
+.leader-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  background:#191919;
+  border:1px solid #383838;
+  border-radius:12px;
+  margin:8px 0;
+}
+.leader-rank{
+  font-size:20px;
+  font-weight:900;
+  width:28px;
+}
+.leader-info{flex:1;min-width:0}
+.leader-name{font-weight:bold;font-size:13px}
+.leader-points{font-size:11px;color:#999;margin-top:5px}
+.leader-score{font-weight:bold;font-size:13px}
+.extra-button{
+  width:100%;
+  padding:13px;
+  color:#080808;
+  background:#fff;
+  border:0;
+  border-radius:10px;
+  font-weight:900;
+  margin-top:8px;
+}
+</style>
+
+<script>
+(function(){
+"use strict";
+
+/* Профиль игрока */
+const PROFILE_KEY="numberRushPlayerProfile";
+
+let playerProfile={
+  name:"NUMBER HUNTER",
+  favoriteNumber:"",
+  username:"",
+  style:"stealth"
+};
+
+try{
+  const saved=JSON.parse(localStorage.getItem(PROFILE_KEY));
+  if(saved)playerProfile={...playerProfile,...saved};
+}catch(e){}
+
+function savePlayerProfile(){
+  localStorage.setItem(PROFILE_KEY,JSON.stringify(playerProfile));
+}
+
+function safeText(value){
+  return String(value||"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+/* Добавляем редактор в существующий профиль */
+const profile=document.getElementById("profile");
+
+const profileEditor=document.createElement("div");
+profileEditor.className="extra-card";
+profileEditor.innerHTML=`
+  <div class="extra-title">PLAYER IDENTITY / ТВОЙ ОБРАЗ</div>
+  <div id="playerPreview" class="profile-preview">
+    <div class="profile-avatar">◈</div>
+    <h2 id="previewName"></h2>
+    <div class="muted" id="previewUsername"></div>
+    <p id="previewNumber"></p>
+    <div class="rarity r-legendary">NUMBER RUSH PLAYER</div>
+  </div>
+
+  <label class="muted">ИМЯ ИГРОКА</label>
+  <input class="extra-input" id="editPlayerName" maxlength="22"
+    placeholder="Например: BLACK KING">
+
+  <label class="muted">ТВОЙ ЛЮБИМЫЙ НОМЕР</label>
+  <input class="extra-input" id="editFavoriteNumber" maxlength="30"
+    placeholder="+888 000 111 22 33">
+
+  <label class="muted">ТВОЙ USERNAME</label>
+  <input class="extra-input" id="editUsername" maxlength="30"
+    placeholder="@your_name">
+
+  <label class="muted">СТИЛЬ КАРТОЧКИ</label>
+  <select class="extra-input" id="editProfileStyle">
+    <option value="stealth">STEALTH — тёмный</option>
+    <option value="gold">ELITE — светлая рамка</option>
+    <option value="glass">CHROME — металлический</option>
+  </select>
+
+  <button class="extra-button" id="savePlayerProfile">
+    СОХРАНИТЬ ПРОФИЛЬ
+  </button>
+`;
+
+const profilePanel=profile.querySelector(".panel");
+profilePanel.insertAdjacentElement("afterend",profileEditor);
+
+const nameInput=document.getElementById("editPlayerName");
+const numberInput=document.getElementById("editFavoriteNumber");
+const usernameInput=document.getElementById("editUsername");
+const styleInput=document.getElementById("editProfileStyle");
+
+nameInput.value=playerProfile.name;
+numberInput.value=playerProfile.favoriteNumber;
+usernameInput.value=playerProfile.username;
+styleInput.value=playerProfile.style;
+
+function updatePreview(){
+  const preview=document.getElementById("playerPreview");
+  preview.className="profile-preview "+styleInput.value;
+  document.getElementById("previewName").textContent=
+    nameInput.value||"NUMBER HUNTER";
+  document.getElementById("previewUsername").textContent=
+    usernameInput.value||"@unknown_player";
+  document.getElementById("previewNumber").textContent=
+    numberInput.value||"НОМЕР НЕ ВЫБРАН";
+}
+
+[nameInput,numberInput,usernameInput,styleInput].forEach(input=>{
+  input.addEventListener("input",updatePreview);
+  input.addEventListener("change",updatePreview);
+});
+
+updatePreview();
+
+document.getElementById("savePlayerProfile").addEventListener("click",()=>{
+  playerProfile={
+    name:nameInput.value.trim().slice(0,22)||"NUMBER HUNTER",
+    favoriteNumber:numberInput.value.trim().slice(0,30),
+    username:usernameInput.value.trim().slice(0,30),
+    style:styleInput.value
+  };
+  savePlayerProfile();
+  updatePreview();
+  if(typeof toast==="function")toast("ПРОФИЛЬ СОХРАНЁН!");
+});
+
+/* Таблица лидеров */
+const leaderboard=document.createElement("section");
+leaderboard.className="page";
+leaderboard.id="leaderboard";
+leaderboard.innerHTML=`
+  <h2>♛ LEADERBOARD</h2>
+  <p class="muted">ЗАЛ СЛАВЫ NUMBER RUSH</p>
+  <div class="extra-card">
+    <div class="extra-title">TOP COLLECTORS</div>
+    <div id="leaderList"></div>
+  </div>
+  <div class="notice">
+    DEMO RANKING: другие игроки показаны как примеры.
+    Общий рейтинг появится после подключения сервера.
+  </div>
+  <button class="secondary-button" onclick="showPage('profile')">
+    НАЗАД В ПРОФИЛЬ
+  </button>
+`;
+profile.insertAdjacentElement("afterend",leaderboard);
+
+const leaderboardButton=document.createElement("button");
+leaderboardButton.className="secondary-button";
+leaderboardButton.textContent="♛ LEADERBOARD / ЛИДЕРЫ";
+leaderboardButton.addEventListener("click",()=>{
+  renderLeaderboard();
+  showPage("leaderboard");
+});
+profileEditor.insertAdjacentElement("afterend",leaderboardButton);
+
+function renderLeaderboard(){
+  const myItems=state.items||[];
+  const myRare=myItems.filter(item=>
+    ["EPIC","LEGENDARY","MYTHIC"].includes(item.rarity)
+  ).length;
+
+  const players=[
+    {name:"VOID_MASTER",score:15800,rare:12},
+    {name:"DARK_SIGNAL",score:12400,rare:9},
+    {name:"GHOST_777",score:9800,rare:7},
+    {name:"BLACK_ORBIT",score:7200,rare:5},
+    {name:"SILENT_KING",score:5100,rare:3},
+    {
+      name:playerProfile.name,
+      score:(state.coins||0)+myItems.length*100+myRare*500,
+      rare:myRare,
+      mine:true
+    }
+  ];
+
+  players.sort((a,b)=>b.score-a.score);
+
+  document.getElementById("leaderList").innerHTML=
+    players.map((player,index)=>`
+      <div class="leader-row" style="${player.mine?"border-color:#fff":""}">
+        <div class="leader-rank">${index===0?"♛":index+1}</div>
+        <div class="leader-info">
+          <div class="leader-name">
+            ${safeText(player.name)} ${player.mine?"(ТЫ)":""}
+          </div>
+          <div class="leader-points">
+            РЕДКИЕ ПРЕДМЕТЫ: ${player.rare}
+          </div>
+        </div>
+        <div class="leader-score">${player.score.toLocaleString("ru-RU")} ◈</div>
+      </div>
+    `).join("");
+}
+
+/* Анимация крутки */
+const spinPanel=document.querySelector(".spin-panel");
+const spinButton=document.getElementById("spinButton");
+const result=document.getElementById("result");
+const rarity=document.getElementById("rarity");
+
+spinButton.addEventListener("click",()=>{
+  spinPanel.classList.remove(
+    "drop-default","drop-rare","drop-epic",
+    "drop-legendary","drop-mythic"
+  );
+  spinPanel.classList.add("is-spinning");
+},true);
+
+const observer=new MutationObserver(()=>{
+  if(rarity.textContent==="SEARCHING...")return;
+
+  spinPanel.classList.remove("is-spinning");
+
+  const rarityName=rarity.textContent.trim().toLowerCase();
+  const allowed=["default","rare","epic","legendary","mythic"];
+  if(allowed.includes(rarityName)){
+    spinPanel.classList.add("drop-"+rarityName);
+  }
+
+  result.classList.remove("result-pop");
+  void result.offsetWidth;
+  result.classList.add("result-pop");
+
+  if(rarityName==="mythic"&&typeof toast==="function"){
+    toast("✦ MYTHIC DROP! НЕВЕРОЯТНАЯ НАХОДКА!");
+  }
+
+  renderLeaderboard();
+});
+
+observer.observe(rarity,{childList:true,characterData:true,subtree:true});
+
+renderLeaderboard();
+
+})();
+</script>
+
 </body>
 </html>
